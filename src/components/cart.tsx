@@ -1,17 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import type { Measurements } from "@/lib/measurements";
 import { getProduct } from "@/lib/site";
 
-export type Measurements = {
-  unit: "in" | "cm";
-  chest?: string;
-  waist?: string;
-  hips?: string;
-  inseam?: string;
-  sleeve?: string;
-  notes?: string;
-};
+export type { Measurements };
 
 export type CartItem = {
   id: string;

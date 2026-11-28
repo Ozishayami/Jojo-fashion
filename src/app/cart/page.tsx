@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/cart";
 import { PageShell } from "@/components/page-shell";
+import { describe } from "@/lib/measurements";
 import { formatPrice, getProduct, site, whatsappHref } from "@/lib/site";
 
 export default function CartPage() {
@@ -19,14 +20,10 @@ export default function CartPage() {
   const orderText = [
     `Hello ${site.name}, I'd like to order:`,
     ...lines.map(({ item, product }) => {
-      let s = `• ${product.name} × ${item.qty}: ${item.size === "Custom" ? "custom fit" : `size ${item.size}`} (${formatPrice(product.price * item.qty)})`;
+      let s = `• ${product.name} × ${item.qty}: ${item.measurements ? "made to measure" : item.size} (${formatPrice(product.price * item.qty)})`;
       if (item.measurements) {
-        const mm = item.measurements;
-        const parts = (["chest", "waist", "hips", "inseam", "sleeve"] as const)
-          .filter((k) => mm[k])
-          .map((k) => `${k} ${mm[k]}${mm.unit}`);
-        s += `\n   Measurements: ${parts.join(", ")}`;
-        if (mm.notes) s += `\n   Notes: ${mm.notes}`;
+        s += `\n   Measurements: ${describe(item.measurements)}`;
+        if (item.measurements.notes) s += `\n   Notes: ${item.measurements.notes}`;
       }
       return s;
     }),
@@ -59,7 +56,7 @@ export default function CartPage() {
                   <div className="flex justify-between gap-4">
                     <div>
                       <Link href={`/shop/${product.slug}`} className="font-medium hover:underline">{product.name}</Link>
-                      <p className="text-neutral-600">{item.size === "Custom" ? "Custom measurements" : `Size ${item.size}`}</p>
+                      <p className="text-neutral-600">{item.measurements ? "Made to measure" : item.size}</p>
                     </div>
                     <p>{formatPrice(product.price * item.qty)}</p>
                   </div>

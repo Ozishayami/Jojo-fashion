@@ -52,9 +52,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <ul className="list-inside list-disc space-y-1 text-sm text-neutral-600">
             {product.details.map((d) => <li key={d}>{d}</li>)}
           </ul>
-          <ProductForm slug={product.slug} name={product.name} price={product.price} image={product.images[0]} sizes={product.sizes} />
+          <ProductForm slug={product.slug} name={product.name} price={product.price} image={product.images[0]} sizes={product.sizes} fit={product.fit} />
           <p className="text-sm text-neutral-600">
-            Not sure about your size? <Link href="/measurements" className="underline underline-offset-4">See how to measure.</Link>
+            Not sure about your size? <Link href="/measurements" className="underline underline-offset-4">See how to measure for a suit</Link>, or{" "}
+            <Link href="/visit-us" className="underline underline-offset-4">book a fitting</Link>.
           </p>
         </div>
       </div>

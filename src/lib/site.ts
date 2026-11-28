@@ -1,3 +1,5 @@
+import type { FitType } from "./measurements";
+
 // ─────────────────────────────────────────────────────────────
 // Jojo's Fashion: all editable site content lives in this file.
 // Values marked TODO are placeholders; swap in the real details.
@@ -8,9 +10,9 @@ export const site = {
   // The big hero title is split over two lines.
   heroLines: ["JOJO'S", "FASHION"],
   monogram: "J",
-  tagline: "Designed by Jojo. Made to fit you.",
+  tagline: "Tailored suits for women, cut to your measure.",
   description:
-    "Jojo's Fashion is a designer label creating considered, made-to-fit pieces. Shop the collection, find your size, or book a fitting at the studio.",
+    "Jojo's Fashion is a womenswear label specialising in tailored suits. Shop the collection, send your measurements for a made-to-measure fit, or book a fitting at the studio.",
   currency: "NGN", // TODO: confirm currency
   locale: "en-NG",
 
@@ -48,12 +50,13 @@ export function formatPrice(amount: number) {
 // Drop photos into /public/images and update the paths here.
 // Portrait (3:4), at least 1600px tall, works best.
 export const images = {
-  // Hero slideshow: each slide shows two photos side by side on desktop.
+  // Hero slideshow: two photos side by side per slide on desktop;
+  // on phones every photo gets its own full-screen slide.
   heroSlides: [
-    ["/images/hero-1.svg", "/images/hero-2.svg"],
-    ["/images/hero-3.svg", "/images/hero-4.svg"],
-    ["/images/hero-5.svg", "/images/hero-6.svg"],
-    ["/images/hero-7.svg", "/images/hero-8.svg"],
+    ["/images/hero-1.jpg", "/images/hero-2.jpg"],
+    ["/images/hero-3.jpg", "/images/hero-4.jpg"],
+    ["/images/hero-5.jpg", "/images/hero-6.jpg"],
+    ["/images/hero-7.jpg", "/images/hero-8.jpg"],
   ] as [string, string][],
   fit: ["/images/fit-1.svg", "/images/fit-2.svg", "/images/fit-3.svg"],
   jojo: "/images/jojo-portrait.svg",
@@ -64,12 +67,12 @@ export const images = {
 
 // ── Shop ─────────────────────────────────────────────────────
 export const categories = [
-  { slug: "dresses", label: "Dresses" },
-  { slug: "tops", label: "Tops & Shirts" },
-  { slug: "sets", label: "Two-Piece Sets" },
-  { slug: "bottoms", label: "Skirts & Trousers" },
-  { slug: "outerwear", label: "Outerwear" },
-  { slug: "accessories", label: "Accessories" },
+  { slug: "trouser-suits", label: "Trouser Suits" },
+  { slug: "skirt-suits", label: "Skirt Suits" },
+  { slug: "blazers", label: "Blazers" },
+  { slug: "trousers", label: "Trousers" },
+  { slug: "skirts", label: "Skirts" },
+  { slug: "waistcoats", label: "Waistcoats" },
 ] as const;
 
 export type CategorySlug = (typeof categories)[number]["slug"];
@@ -79,6 +82,8 @@ export type Product = {
   name: string;
   price: number;
   category: CategorySlug;
+  /** Which measurements the made-to-measure form asks for. */
+  fit: FitType;
   description: string;
   details: string[];
   images: string[];
@@ -87,96 +92,105 @@ export type Product = {
 };
 
 const img = (slug: string) => [`/images/product-${slug}.svg`];
-const SIZES = ["XS", "S", "M", "L", "XL"];
+// UK women's sizing. TODO: confirm the size range Jojo offers.
+const SIZES = ["UK 6", "UK 8", "UK 10", "UK 12", "UK 14", "UK 16", "UK 18", "UK 20"];
 
 // TODO: replace with Jojo's real pieces and prices
 export const products: Product[] = [
   {
-    slug: "linen-wrap-dress",
-    name: "Linen Wrap Dress",
-    price: 65000,
-    category: "dresses",
-    description: "A breathable linen dress with a tie waist and a soft, fluid drape.",
-    details: ["100% linen", "Adjustable wrap tie", "Midi length"],
-    images: img("linen-wrap-dress"),
+    slug: "classic-trouser-suit",
+    name: "Classic Two-Piece Trouser Suit",
+    price: 185000,
+    category: "trouser-suits",
+    fit: "suit",
+    description: "A single-breasted jacket with a nipped waist, paired with high-rise straight-leg trousers.",
+    details: ["Wool-blend suiting", "Fully lined jacket", "Single-button closure", "Sold as a set"],
+    images: img("classic-trouser-suit"),
     sizes: SIZES,
     featured: true,
   },
   {
-    slug: "silk-button-shirt",
-    name: "Silk Button Shirt",
-    price: 52000,
-    category: "tops",
-    description: "A relaxed silk-touch shirt with a clean collar and dropped shoulders.",
-    details: ["Silk-touch satin", "Mother-of-pearl buttons", "Relaxed fit"],
-    images: img("silk-button-shirt"),
+    slug: "double-breasted-suit",
+    name: "Double-Breasted Power Suit",
+    price: 210000,
+    category: "trouser-suits",
+    fit: "suit",
+    description: "Strong shoulders, peak lapels and wide-leg trousers: a suit made to be noticed.",
+    details: ["Structured shoulders", "Peak lapels", "Wide-leg trousers with pressed crease", "Sold as a set"],
+    images: img("double-breasted-suit"),
     sizes: SIZES,
     featured: true,
   },
   {
-    slug: "tailored-wide-trousers",
-    name: "Tailored Wide Trousers",
-    price: 48000,
-    category: "bottoms",
-    description: "High-rise trousers with a sharp front crease and a wide, flowing leg.",
-    details: ["Suiting blend", "Side pockets", "Full length"],
-    images: img("tailored-wide-trousers"),
+    slug: "pencil-skirt-suit",
+    name: "Pencil Skirt Suit",
+    price: 175000,
+    category: "skirt-suits",
+    fit: "skirt-suit",
+    description: "A fitted cropped jacket with a knee-length pencil skirt, polished for the boardroom and beyond.",
+    details: ["Stretch suiting", "Back vent on skirt", "Concealed zip", "Sold as a set"],
+    images: img("pencil-skirt-suit"),
     sizes: SIZES,
     featured: true,
   },
   {
-    slug: "cropped-boxy-jacket",
-    name: "Cropped Boxy Jacket",
-    price: 85000,
-    category: "outerwear",
-    description: "A structured cropped jacket with a boxy shape and a hidden placket.",
-    details: ["Textured weave", "Fully lined", "Cropped at the waist"],
-    images: img("cropped-boxy-jacket"),
+    slug: "three-piece-suit",
+    name: "Three-Piece Suit",
+    price: 245000,
+    category: "trouser-suits",
+    fit: "suit",
+    description: "Jacket, waistcoat and tailored trousers, made to be worn together or styled apart.",
+    details: ["Jacket, waistcoat and trousers", "Satin-lined waistcoat back", "Tapered trousers"],
+    images: img("three-piece-suit"),
     sizes: SIZES,
     featured: true,
   },
   {
-    slug: "pleated-midi-skirt",
-    name: "Pleated Midi Skirt",
-    price: 45000,
-    category: "bottoms",
-    description: "Knife pleats that move with you, on a comfortable fitted waistband.",
-    details: ["Pressed pleats", "Concealed zip", "Midi length"],
-    images: img("pleated-midi-skirt"),
+    slug: "tailored-blazer",
+    name: "Tailored Single-Breasted Blazer",
+    price: 120000,
+    category: "blazers",
+    fit: "jacket",
+    description: "The foundation of any wardrobe: a sharply cut blazer with a clean, defined waist.",
+    details: ["Notch lapels", "Flap pockets", "Fully lined"],
+    images: img("tailored-blazer"),
     sizes: SIZES,
     featured: true,
   },
   {
-    slug: "two-piece-lounge-set",
-    name: "Two-Piece Lounge Set",
+    slug: "wide-leg-trousers",
+    name: "Wide-Leg Tailored Trousers",
     price: 70000,
-    category: "sets",
-    description: "A matching top and trouser set, easy enough for home and sharp enough for out.",
-    details: ["Soft crepe", "Elasticated waist", "Sold as a set"],
-    images: img("two-piece-lounge-set"),
+    category: "trousers",
+    fit: "trousers",
+    description: "High-waisted trousers with a front crease and a long, flowing leg.",
+    details: ["Pressed front crease", "Side pockets", "Hook-and-bar closure"],
+    images: img("wide-leg-trousers"),
     sizes: SIZES,
     featured: true,
   },
   {
-    slug: "oversized-kaftan",
-    name: "Oversized Kaftan",
-    price: 58000,
-    category: "dresses",
-    description: "A generous, floor-grazing kaftan with a split neckline and wide sleeves.",
-    details: ["Lightweight cotton", "One size fits most", "Floor length"],
-    images: img("oversized-kaftan"),
-    sizes: ["One Size"],
+    slug: "tailored-waistcoat",
+    name: "Tailored Waistcoat",
+    price: 65000,
+    category: "waistcoats",
+    fit: "waistcoat",
+    description: "A fitted V-neck waistcoat, worn alone or layered under a blazer.",
+    details: ["Adjustable back strap", "Welt pockets", "Satin back"],
+    images: img("tailored-waistcoat"),
+    sizes: SIZES,
     featured: true,
   },
   {
-    slug: "leather-mini-bag",
-    name: "Leather Mini Bag",
-    price: 40000,
-    category: "accessories",
-    description: "A compact structured bag with a detachable strap and gold hardware.",
-    details: ["Genuine leather", "Detachable strap", "Magnetic closure"],
-    images: img("leather-mini-bag"),
-    sizes: ["One Size"],
+    slug: "pencil-skirt",
+    name: "Tailored Pencil Skirt",
+    price: 60000,
+    category: "skirts",
+    fit: "skirt",
+    description: "A high-waisted pencil skirt that skims the figure and finishes at the knee.",
+    details: ["Stretch suiting", "Back vent", "Fully lined"],
+    images: img("pencil-skirt"),
+    sizes: SIZES,
     featured: true,
   },
 ];

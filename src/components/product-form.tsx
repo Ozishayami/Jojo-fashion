@@ -3,10 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { FIELDS_FOR, labelOf, loadProfile, numberOf, saveProfile, type FitType, type Measurements } from "@/lib/measurements";
 import { formatPrice } from "@/lib/site";
-import { useCart, type Measurements } from "./cart";
-
-const FIELDS = ["chest", "waist", "hips", "inseam", "sleeve"] as const;
+import { useCart } from "./cart";
 
 export function ProductForm({
   slug,
@@ -14,18 +13,34 @@ export function ProductForm({
   price,
   image,
   sizes,
+  fit,
 }: {
   slug: string;
   name: string;
   price: number;
   image: string;
   sizes: string[];
+  fit: FitType;
 }) {
+  const FIELDS = FIELDS_FOR[fit];
   const { add } = useCart();
   const [size, setSize] = useState(sizes.length === 1 ? sizes[0] : "");
   const [custom, setCustom] = useState(false);
   const [m, setM] = useState<Measurements>({ unit: "in" });
   const [added, setAdded] = useState(false);
+  const [prefilled, setPrefilled] = useState(false);
+  const [remember, setRemember] = useState(true);
+
+  // Pre-fill from the customer's saved measurements, if any.
+  useEffect(() => {
+    if (!custom) return;
+    const saved = loadProfile();
+    if (saved && !FIELDS.some((f) => m[f])) {
+      setM(saved);
+      setPrefilled(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [custom]);
 
   useEffect(() => {
     if (!added) return;
@@ -34,12 +49,18 @@ export function ProductForm({
     return () => document.removeEventListener("keydown", onKey);
   }, [added]);
 
-  const hasMeasurements = FIELDS.some((f) => m[f]);
+  const filled = FIELDS.filter((f) => m[f]).length;
+  const hasMeasurements = filled === FIELDS.length;
   const canAdd = custom ? hasMeasurements : !!size;
 
   function submit() {
     if (!canAdd) return;
-    add({ slug, size: custom ? "Custom" : size, measurements: custom ? m : undefined });
+    if (custom && remember) saveProfile({ ...loadProfile(), ...m });
+    add({
+      slug,
+      size: custom ? "Made to measure" : size,
+      measurements: custom ? { ...Object.fromEntries(FIELDS.map((f) => [f, m[f]])), unit: m.unit, height: m.height, notes: m.notes } : undefined,
+    });
     setAdded(true);
   }
 
@@ -67,10 +88,10 @@ export function ProductForm({
       <label className="flex cursor-pointer items-start gap-3">
         <input type="checkbox" checked={custom} onChange={(e) => setCustom(e.target.checked)} className="mt-1 size-4 accent-black" />
         <span>
-          <span className="block text-sm font-medium">Need a different fit? Use my measurements</span>
+          <span className="block text-sm font-medium">Make it to my measurements</span>
           <span className="block text-sm text-neutral-600">
-            For this piece only. Jojo will cut it to your numbers.{" "}
-            <Link href="/measurements" className="underline underline-offset-4">How to measure</Link>
+            Every suit can be cut to your exact numbers. It takes about 10 minutes with a soft tape.{" "}
+            <Link href="/measurements" target="_blank" className="underline underline-offset-4">Step-by-step guide ↗</Link>
           </span>
         </span>
       </label>
@@ -84,11 +105,12 @@ export function ProductForm({
               </button>
             ))}
           </div>
+          {prefilled && <p className="text-sm text-neutral-600">Filled in from your saved measurements. Check they&apos;re still right.</p>}
           <div className="grid grid-cols-2 gap-3">
             {FIELDS.map((f) => (
               <label key={f} className="block space-y-1 text-sm">
-                <span className="capitalize">
-                  {f} ({m.unit})
+                <span>
+                  <span className="text-neutral-400">{numberOf(f)}.</span> {labelOf(f)} ({m.unit})
                 </span>
                 <input
                   type="number"
@@ -102,14 +124,29 @@ export function ProductForm({
             ))}
           </div>
           <label className="block space-y-1 text-sm">
+            <span>Height ({m.unit}, optional)</span>
+            <input
+              type="number"
+              inputMode="decimal"
+              min={0}
+              value={m.height ?? ""}
+              onChange={(e) => setM({ ...m, height: e.target.value })}
+              className="w-full rounded-sm border px-3 py-2 text-base outline-none focus:border-black"
+            />
+          </label>
+          <label className="block space-y-1 text-sm">
             <span>Notes for the tailor (optional)</span>
             <textarea
               rows={2}
               value={m.notes ?? ""}
               onChange={(e) => setM({ ...m, notes: e.target.value })}
-              placeholder="e.g. slightly longer sleeves"
+              placeholder="e.g. longline jacket, trousers to wear with 4-inch heels"
               className="w-full rounded-sm border px-3 py-2 text-base outline-none focus:border-black"
             />
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="size-4 accent-black" />
+            Save my measurements on this device for next time
           </label>
         </div>
       )}
@@ -120,7 +157,7 @@ export function ProductForm({
         onClick={submit}
         className="w-full rounded bg-foreground px-4 py-3 text-background disabled:opacity-50"
       >
-        {canAdd ? "Add to cart" : custom ? "Enter your measurements" : "Select a size"}
+        {canAdd ? "Add to cart" : custom ? `Enter your measurements (${filled}/${FIELDS.length})` : "Select a size"}
       </button>
 
       {added && (
@@ -144,7 +181,7 @@ export function ProductForm({
               </div>
               <div className="text-sm">
                 <p className="font-medium">{name}</p>
-                <p className="text-neutral-600">{custom ? "Custom measurements" : `Size ${size}`}</p>
+                <p className="text-neutral-600">{custom ? "Made to measure" : size}</p>
                 <p className="text-neutral-600">{formatPrice(price)}</p>
               </div>
             </div>

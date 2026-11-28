@@ -33,13 +33,13 @@ export default function Home() {
               <p className="font-display text-2xl leading-snug">{site.tagline}</p>
               {/* TODO: replace with Jojo's own story */}
               <p className="text-neutral-600">
-                {site.name} began with one designer and a simple belief: clothes should feel like they were
-                made for you, because they were. Every collection is sketched, cut and finished in Jojo&apos;s
-                studio, with obsessive attention to fabric, fit and the small details that make a piece last.
+                {site.name} is a womenswear label built around one thing: the perfectly fitted suit. From sharp
+                trouser suits to polished skirt suits, every piece is designed, cut and finished in Jojo&apos;s studio,
+                with obsessive attention to fabric, shape and the small details that make a suit feel like yours.
               </p>
               <p className="text-neutral-600">
-                Visit the studio for a fitting and we&apos;ll take your measurements, or use our guide to find
-                your size at home.
+                Every suit can be made to measure. Visit the studio for a fitting, or follow our{" "}
+                <Link href="/measurements" className="underline underline-offset-4">simple guide</Link> to measure yourself at home.
               </p>
             </div>
           </div>
@@ -60,8 +60,8 @@ export default function Home() {
               <p className="text-xs uppercase tracking-[0.15em] text-neutral-500">Founder &amp; Creative Director</p>
               <p className="max-w-prose text-neutral-600">
                 {/* TODO: short designer bio */}
-                A short introduction to Jojo goes here: where the love for fashion started, the training, and what
-                inspires each new collection.
+                A short introduction to Jojo goes here: where the love for tailoring started, the training, and what
+                inspires each new collection of suits.
               </p>
             </div>
           </div>

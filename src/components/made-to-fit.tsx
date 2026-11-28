@@ -5,15 +5,15 @@ import { images } from "@/lib/site";
 const steps = [
   {
     title: "Measure yourself",
-    body: "Grab a soft tape and follow our guide for chest, waist, hips, inseam and sleeve, in inches or centimetres.",
+    body: "Grab a soft tape and follow our simple suit guide: bust, waist, hips, shoulders, sleeves and lengths. About ten minutes.",
   },
   {
-    title: "Find your size",
-    body: "Compare your numbers with our size chart and pick the best fit, or add your own measurements to any piece.",
+    title: "Made to your measure",
+    body: "Pick a UK size, or add your measurements to any suit and Jojo will cut the jacket, trousers or skirt to fit you exactly.",
   },
   {
     title: "Or visit for a fitting",
-    body: "Come to the studio and Jojo's team will measure you and adjust your piece until it fits just right.",
+    body: "Come to the studio. We'll take every measurement, talk fabric and style, and fit your suit before it's finished.",
   },
 ];
 
@@ -43,7 +43,7 @@ export function MadeToFit() {
               ) : (
                 <div className="flex flex-wrap gap-3 pt-2 text-xs uppercase tracking-[0.2em]">
                   <Link href="/measurements" className="bg-white px-6 py-3.5 text-black hover:bg-white/85">
-                    How to measure
+                    How to measure for a suit
                   </Link>
                   <Link href="/visit-us" className="border border-white px-6 py-3.5 hover:bg-white hover:text-black">
                     Book a fitting
