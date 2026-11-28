@@ -9,23 +9,10 @@ import { OverlayNav } from "./nav";
 const INTERVAL = 5000;
 
 export function Hero() {
-  const slides = images.heroSlides; // desktop: pairs
-  const singles = slides.flat(); // mobile: one photo per slide
-  const [mobile, setMobile] = useState(false);
+  const slides = images.heroSlides; // two photos per slide
+  const total = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const total = mobile ? singles.length : slides.length;
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => {
-      setMobile(mq.matches);
-      setIndex(0);
-    };
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -44,12 +31,16 @@ export function Hero() {
       aria-label="Featured looks"
       className="relative h-svh min-h-[560px] w-full overflow-hidden bg-neutral-900 text-white"
     >
-      {/* Mobile: one full-screen photo per slide */}
+      {/* Mobile: each slide stacks its two photos, top and bottom */}
       <div className="h-full md:hidden">
         <div className={trackCls} style={track}>
-          {singles.map((src, i) => (
-            <div key={src} className="relative h-full w-full shrink-0" aria-hidden={i !== index}>
-              <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover object-[center_25%]" />
+          {slides.map((pair, i) => (
+            <div key={i} className="grid h-full w-full shrink-0 grid-rows-2" aria-hidden={i !== index}>
+              {pair.map((src) => (
+                <div key={src} className="relative overflow-hidden">
+                  <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover object-[center_20%]" />
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -71,13 +62,15 @@ export function Hero() {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/35 to-transparent" />
 
       <OverlayNav />
 
-      <h1 className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-center text-center font-display text-[clamp(3.25rem,13vw,10rem)] leading-[0.85] text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.35)] md:bottom-16">
+      <h1 className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center font-display leading-[0.85] text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.5),0_1px_3px_rgb(0_0_0/0.25)]">
         {site.heroLines.map((line) => (
-          <span key={line}>{line}</span>
+          <span key={line} className="text-[clamp(3rem,11vw,9rem)]">
+            {line}
+          </span>
         ))}
       </h1>
 
@@ -90,8 +83,8 @@ export function Hero() {
           >
             {paused ? "Play" : "Pause"}
           </button>
-          <span aria-live="polite" className="[text-shadow:0_1px_8px_rgb(0_0_0/0.45)]">
-            {index + 1} of {total}
+          <span aria-live="polite" className="tabular-nums [text-shadow:0_1px_8px_rgb(0_0_0/0.45)]">
+            {index + 1} <span className="font-display normal-case italic">of</span> {total}
           </span>
         </div>
         <Link href="/shop" className="font-medium underline-offset-4 [text-shadow:0_1px_8px_rgb(0_0_0/0.45)] hover:underline">
