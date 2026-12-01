@@ -53,10 +53,10 @@ export const images = {
   // Hero slideshow: two photos side by side per slide on desktop;
   // on phones every photo gets its own full-screen slide.
   heroSlides: [
-    ["/images/hero-1.jpg", "/images/hero-2.jpg"],
-    ["/images/hero-3.jpg", "/images/hero-4.jpg"],
-    ["/images/hero-5.jpg", "/images/hero-6.jpg"],
-    ["/images/hero-7.jpg", "/images/hero-8.jpg"],
+    ["/images/hero-1.svg", "/images/hero-2.svg"],
+    ["/images/hero-3.svg", "/images/hero-4.svg"],
+    ["/images/hero-5.svg", "/images/hero-6.svg"],
+    ["/images/hero-7.svg", "/images/hero-8.svg"],
   ] as [string, string][],
   fit: ["/images/fit-1.svg", "/images/fit-2.svg", "/images/fit-3.svg"],
   jojo: "/images/jojo-portrait.svg",
