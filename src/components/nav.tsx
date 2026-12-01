@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { categories, site } from "@/lib/site";
 import { useCart } from "./cart";
+import { Monogram } from "./logo";
 
 const linkBase =
   "whitespace-nowrap px-1 py-2 text-[11px] font-medium uppercase tracking-[0.12em] sm:px-2 sm:tracking-[0.2em] hover:underline underline-offset-4";
@@ -82,19 +83,18 @@ export function OverlayNav() {
   const cls = `${linkBase} text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.45)]`;
   return (
     <nav className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3 py-4 md:grid md:grid-cols-5 md:px-7">
-      <Link href="/lookbook" className={`${cls} md:justify-self-start`}>
-        Lookbook
-      </Link>
+      <div className="flex items-center gap-1.5 md:justify-self-start">
+        <Link href="/" aria-label={`${site.name} home`} className="text-white [filter:drop-shadow(0_1px_6px_rgb(0_0_0/0.45))]">
+          <Monogram className="h-6 w-auto sm:h-7" />
+        </Link>
+        <Link href="/lookbook" className={cls}>
+          Lookbook
+        </Link>
+      </div>
       <div className="flex md:justify-self-center">
         <ShopMenu overlay />
       </div>
-      <Link
-        href="/"
-        aria-label={site.name}
-        className="hidden font-display text-2xl leading-none text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.45)] md:block md:justify-self-center"
-      >
-        {site.monogram}
-      </Link>
+      <span className="hidden md:block" aria-hidden />
       <Link href="/visit-us" className={`${cls} md:justify-self-center`}>
         Visit Us
       </Link>
@@ -108,9 +108,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b bg-white/90 backdrop-blur">
       <nav className="flex items-center justify-between px-3 py-3 md:grid md:grid-cols-5 md:px-7">
-        <Link href="/lookbook" className={`${linkBase} hidden md:block md:justify-self-start`}>
-          Lookbook
-        </Link>
+        <div className="flex items-center gap-1.5 md:justify-self-start">
+          <Link href="/" aria-label={`${site.name} home`}>
+            <Monogram className="h-6 w-auto sm:h-7" />
+          </Link>
+          <Link href="/lookbook" className={`${linkBase} hidden md:block`}>
+            Lookbook
+          </Link>
+        </div>
         <div className="flex md:justify-self-center">
           <ShopMenu overlay={false} />
         </div>
