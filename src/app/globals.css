@@ -29,3 +29,15 @@ body {
 @layer base {
   *, ::after, ::before { border-color: var(--color-neutral-200); }
 }
+
+/* Hero: photos blur while they slide, then sharpen once they land. */
+@keyframes hero-blur-in {
+  0%, 70% { filter: blur(12px); }
+  100% { filter: blur(0); }
+}
+@keyframes hero-blur-out {
+  0% { filter: blur(0); }
+  25%, 100% { filter: blur(12px); }
+}
+.hero-blur-in { animation: hero-blur-in 1.7s ease-out both; }
+.hero-blur-out { animation: hero-blur-out 1.2s ease-in both; }

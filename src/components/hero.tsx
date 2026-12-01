@@ -12,6 +12,7 @@ const EASE = "transition-transform duration-[1200ms] ease-[cubic-bezier(0.7,0,0.
 /**
  * One half of the hero. `from` is the side the incoming photo slides in from;
  * the outgoing photo leaves through the opposite side. Wraps seamlessly.
+ * Photos blur while sliding and sharpen once they land (see globals.css).
  */
 function Strip({
   srcs,
@@ -43,7 +44,10 @@ function Strip({
             className={`absolute inset-0 ${active || leaving ? EASE : ""}`}
             style={{ transform: `translateX(${x})`, transitionDelay: `${delay}ms`, zIndex: active ? 2 : leaving ? 1 : 0 }}
           >
-            <Image src={src} alt="" fill priority={i === 0} sizes={sizes} className="object-cover object-[center_20%]" />
+            {/* Blur only after the first change, so the page loads sharp. */}
+            <div className={`absolute inset-0 scale-[1.04] ${prev === null ? "" : active ? "hero-blur-in" : leaving ? "hero-blur-out" : ""}`}>
+              <Image src={src} alt="" fill priority={i === 0} sizes={sizes} className="object-cover object-[center_20%]" />
+            </div>
           </div>
         );
       })}
