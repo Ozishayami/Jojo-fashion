@@ -197,8 +197,9 @@ export const products: Product[] = [
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-// Lookbook: reuses hero and product shots by default. Add more freely.
-export const lookbook: { src: string; caption: string }[] = [
-  ...images.heroSlides.flat().map((src, i) => ({ src, caption: `Look ${i + 1}` })),
-  ...products.map((p) => ({ src: p.images[0], caption: p.name })),
-];
+// Lookbook: 30 photos that repeat endlessly in every direction.
+// Replace public/images/lookbook-01.svg … lookbook-30.svg (or edit the paths).
+export const lookbook: { src: string; caption: string }[] = Array.from({ length: 30 }, (_, i) => ({
+  src: `/images/lookbook-${String(i + 1).padStart(2, "0")}.svg`,
+  caption: `Look ${i + 1}`,
+}));

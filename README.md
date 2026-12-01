@@ -8,7 +8,7 @@ Ready to deploy on Vercel with no extra configuration.
 - `/shop` and `/shop?category=…` Shop with category filters
 - `/shop/[slug]` Product page with UK size picker or **made-to-measure** (asks only the measurements that piece needs, pre-filled from saved measurements)
 - `/cart` Cart. Orders are sent to Jojo on **WhatsApp** (no payment provider yet)
-- `/lookbook` Drag/scroll gallery
+- `/lookbook` Endless photo wall: 30 photos in staggered columns that repeat in every direction (drag, swipe, scroll or arrow keys)
 - `/measurements` Step-by-step guide to measuring yourself for a suit (numbered diagram, 12 measurements with tips), a worksheet that saves measurements or sends them on WhatsApp, and a UK size chart
 - `/visit-us` Studio address, hours, contact
 - `/collaborations` Partner / sponsor enquiries
@@ -32,7 +32,7 @@ Placeholder images live in `public/images/`. Replace them with real photos
 | Studio / Visit Us | `studio` | 1 |
 | Collaborations | `collab-1`, `collab-2` | 2 |
 
-The lookbook reuses hero + product photos automatically; extra looks can be added to `lookbook` in `site.ts`.
+The lookbook has its own 30 slots: `public/images/lookbook-01.svg` … `lookbook-30.svg` (replace with photos and update the paths in `lookbook` in `site.ts`).
 
 ## Develop
 ```bash
