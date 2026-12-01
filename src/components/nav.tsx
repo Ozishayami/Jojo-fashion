@@ -83,11 +83,11 @@ export function OverlayNav() {
   const cls = `${linkBase} text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.45)]`;
   return (
     <nav className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3 py-4 md:grid md:grid-cols-5 md:px-7">
-      <div className="flex items-center gap-2.5 md:justify-self-start">
+      <div className="flex items-center gap-1 md:justify-self-start">
         <Link href="/" aria-label={`${site.name} home`} className="text-white [filter:drop-shadow(0_1px_6px_rgb(0_0_0/0.45))]">
-          <JojoLogo className="h-8 w-auto sm:h-9" />
+          <JojoLogo className="h-6 w-auto sm:h-7" />
         </Link>
-        <Link href="/lookbook" className={cls}>
+        <Link href="/lookbook" className={`${cls} pl-0!`}>
           Lookbook
         </Link>
       </div>
@@ -108,11 +108,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b bg-white/90 backdrop-blur">
       <nav className="flex items-center justify-between px-3 py-3 md:grid md:grid-cols-5 md:px-7">
-        <div className="flex items-center gap-2.5 md:justify-self-start">
+        <div className="flex items-center gap-1 md:justify-self-start">
           <Link href="/" aria-label={`${site.name} home`}>
-            <JojoLogo className="h-8 w-auto sm:h-9" />
+            <JojoLogo className="h-6 w-auto sm:h-7" />
           </Link>
-          <Link href="/lookbook" className={`${linkBase} hidden md:block`}>
+          <Link href="/lookbook" className={`${linkBase} hidden pl-0! md:block`}>
             Lookbook
           </Link>
         </div>

@@ -34,6 +34,16 @@ export const site = {
   tiktok: "https://www.tiktok.com/", // TODO
 };
 
+// Bar above the home hero. Change `id` for each new drop so visitors who
+// closed the previous one see it again. Set `enabled: false` to hide it.
+export const announcement = {
+  enabled: true,
+  id: "drop-1",
+  text: "Discover the",
+  linkText: "New Drop",
+  href: "/shop",
+};
+
 export const telHref = `tel:${site.phone.replace(/\s/g, "")}`;
 export const whatsappHref = (text?: string) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

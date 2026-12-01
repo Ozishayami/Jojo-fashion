@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { images, site } from "@/lib/site";
+import { announcement, images, site } from "@/lib/site";
 import { OverlayNav } from "./nav";
 
 const INTERVAL = 5000;
@@ -55,7 +55,45 @@ function Strip({
   );
 }
 
+export const BAR_KEY = "jojos-announcement-closed";
+
+/** Dismissible "New Drop" bar that sits above the hero. */
+function AnnouncementBar({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="announcement-bar relative flex h-11 items-center justify-center bg-neutral-100 px-12 text-sm text-neutral-900">
+      <p className="truncate">
+        {announcement.text}{" "}
+        <Link href={announcement.href} className="underline underline-offset-4 hover:no-underline">
+          {announcement.linkText}
+        </Link>
+      </p>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close announcement"
+        className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center text-neutral-600 hover:text-black"
+      >
+        <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export function Hero() {
+  // A script in <head> marks <html data-bar-closed> before first paint when this
+  // drop was dismissed earlier, so CSS hides the bar without a flash or jump.
+  const [barOpen, setBarOpen] = useState(announcement.enabled);
+
+  const closeBar = () => {
+    setBarOpen(false);
+    document.documentElement.dataset.barClosed = "";
+    try {
+      localStorage.setItem(BAR_KEY, announcement.id);
+    } catch {}
+  };
+
   const slides = images.heroSlides; // two photos per slide
   const total = slides.length;
   const [{ index, prev }, setPos] = useState<{ index: number; prev: number | null }>({ index: 0, prev: null });
@@ -73,10 +111,12 @@ export function Hero() {
   const second = slides.map((p) => p[1]);
 
   return (
+    <>
+    {barOpen && <AnnouncementBar onClose={closeBar} />}
     <section
       aria-roledescription="carousel"
       aria-label="Featured looks"
-      className="relative isolate h-svh min-h-[560px] w-full overflow-hidden bg-neutral-900 text-white"
+      className={`relative isolate min-h-[560px] ${barOpen ? "hero-under-bar" : "h-svh"} w-full overflow-hidden bg-neutral-900 text-white`}
     >
       {/* Mobile: top photo enters from the right, bottom photo from the left */}
       <div className="grid h-full grid-rows-2 md:hidden">
@@ -121,5 +161,6 @@ export function Hero() {
         </Link>
       </div>
     </section>
+    </>
   );
 }

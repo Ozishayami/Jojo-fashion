@@ -41,3 +41,8 @@ body {
 }
 .hero-blur-in { animation: hero-blur-in 1.7s ease-out both; }
 .hero-blur-out { animation: hero-blur-out 1.2s ease-in both; }
+
+/* "New Drop" bar above the hero (see Hero + the head script in layout.tsx). */
+.hero-under-bar { height: calc(100svh - 2.75rem); }
+html[data-bar-closed] .announcement-bar { display: none; }
+html[data-bar-closed] .hero-under-bar { height: 100svh; }
