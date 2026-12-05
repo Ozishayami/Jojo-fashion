@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 /**
- * Endless 2D lookbook. The 30 photos form one tile (COLS x ROWS) that repeats
+ * Endless 2D lookbook. 30 photo slots form one tile (COLS x ROWS) that repeats
  * in every direction. Pan by dragging (mouse or touch), scrolling / trackpad,
  * or arrow keys. Only the cells in view are rendered; the canvas itself moves
  * with a CSS transform, so React only re-renders when a new row/column enters.
@@ -16,6 +16,56 @@ const ROWS = 5; // COLS * ROWS = 30 photos
 const STAGGER = [0, 0.5, 0.2, 0.7, 0.35, 0.85];
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
+const SLOTS = COLS * ROWS;
+
+/**
+ * Decide which photo goes in each of the 30 slots. With fewer than 30 photos
+ * some repeat, so spread the copies out: no photo sits next to (or diagonally
+ * from) a copy of itself, including where the tile wraps around.
+ */
+function arrange(n: number): number[] {
+  if (n >= SLOTS) return Array.from({ length: SLOTS }, (_, i) => i);
+  // Distance between two slots as they appear on screen (in card heights),
+  // measured across tile edges too.
+  const xy = (i: number) => [Math.floor(i / ROWS), i % ROWS] as const;
+  const D: number[][] = [];
+  for (let a = 0; a < SLOTS; a++) {
+    D[a] = [];
+    const [ca, ra] = xy(a);
+    for (let b = 0; b < SLOTS; b++) {
+      const [cb, rb] = xy(b);
+      let best = Infinity;
+      for (const tx of [-1, 0, 1])
+        for (const ty of [-1, 0, 1]) {
+          const dx = (cb + tx * COLS - ca) * 0.76;
+          const dy = rb + STAGGER[cb] + ty * ROWS - (ra + STAGGER[ca]);
+          best = Math.min(best, Math.hypot(dx, dy));
+        }
+      D[a][b] = best;
+    }
+  }
+  const cost = (x: number[]) => {
+    let c = 0;
+    for (let i = 0; i < SLOTS; i++) for (let j = i + 1; j < SLOTS; j++) if (x[i] === x[j]) c += 1 / D[i][j] ** 4;
+    return c;
+  };
+  // Start with every photo used evenly, then keep swaps that spread copies out.
+  // Seeded, so the layout is the same on every visit.
+  const order = Array.from({ length: SLOTS }, (_, i) => i % n);
+  let seed = 1;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let current = cost(order);
+  for (let k = 0; k < 6000; k++) {
+    const i = Math.floor(rand() * SLOTS);
+    const j = Math.floor(rand() * SLOTS);
+    if (order[i] === order[j]) continue;
+    [order[i], order[j]] = [order[j], order[i]];
+    const next = cost(order);
+    if (next <= current) current = next;
+    else [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
 
 type Range = { c0: number; c1: number; r0: number; r1: number };
 
@@ -26,6 +76,7 @@ export function InfiniteLookbook({ photos }: { photos: { src: string; caption: s
   const vel = useRef({ x: 0, y: 0 });
   const drag = useRef<{ id: number; x: number; y: number; t: number; moved: number } | null>(null);
   const raf = useRef<number | null>(null);
+  const slots = useMemo(() => arrange(photos.length), [photos.length]);
 
   const [size, setSize] = useState({ w: 0, h: 0, card: 220, gap: 16 });
   const [range, setRange] = useState<Range>({ c0: 0, c1: 0, r0: 0, r1: 0 });
@@ -126,11 +177,11 @@ export function InfiniteLookbook({ photos }: { photos: { src: string; caption: s
       const offset = STAGGER[mod(c, COLS)] * (cellH - size.gap);
       for (let r = range.r0; r <= range.r1; r++) {
         const i = mod(c, COLS) * ROWS + mod(r, ROWS);
-        const photo = photos[i % photos.length];
+        const photo = photos[slots[i] % photos.length];
         cells.push(
           <figure
             key={`${c}:${r}`}
-            className="absolute m-0 overflow-hidden bg-neutral-100"
+            className="absolute m-0 overflow-hidden bg-neutral-100 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-6px_rgb(0_0_0/0.18)] after:pointer-events-none after:absolute after:inset-0 after:border after:border-black/15 after:content-['']"
             style={{ left: c * cellW, top: r * cellH + offset, width: size.card, height: cellH - size.gap }}
           >
             <Image src={photo.src} alt={photo.caption} fill draggable={false} sizes={`${size.card}px`} className="pointer-events-none select-none object-cover" />

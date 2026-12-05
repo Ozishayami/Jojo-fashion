@@ -221,10 +221,10 @@ export const products: Product[] = [
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-// Lookbook: 30 slots that repeat endlessly in every direction. Until there are
-// 30 different photos, the photo library is cycled to fill them; add new photo
-// names to photoLibrary (or list 30 paths here) as more come in.
-export const lookbook: { src: string; caption: string }[] = Array.from({ length: 30 }, (_, i) => ({
-  src: photoLibrary[i % photoLibrary.length],
-  caption: `Jojo's Fashion look ${(i % photoLibrary.length) + 1}`,
+// Lookbook: 30 slots that repeat endlessly in every direction. Every photo in
+// photoLibrary is shown; until there are 30, they are repeated and spread out so
+// the same photo never sits next to itself. Add names to photoLibrary as more come in.
+export const lookbook: { src: string; caption: string }[] = photoLibrary.map((src, i) => ({
+  src,
+  caption: `Jojo's Fashion look ${i + 1}`,
 }));
