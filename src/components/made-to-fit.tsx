@@ -25,7 +25,7 @@ export function MadeToFit() {
       {steps.map((s, i) => (
         <div key={s.title} className="sticky top-0 h-svh min-h-[560px] overflow-hidden text-white">
           <div className="absolute inset-0">
-            <Image src={images.fit[i]} alt="" fill sizes="100vw" className="object-cover object-[center_20%]" />
+            <Image src={images.fit[i]} alt="" fill sizes="100vw" className="object-cover object-top" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/40" />
           <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-between px-4 py-10 md:py-14">

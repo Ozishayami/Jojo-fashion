@@ -19,20 +19,19 @@ socials, currency, products, hero photos (names, prices, descriptions, sizes), a
 Search for `TODO` to find the placeholders.
 
 ## Photos
-Placeholder images live in `public/images/`. Replace them with real photos
-(portrait 3:4, JPG, at least 1600px tall), then update the paths in `src/lib/site.ts`
-(for example `/images/hero-1.svg` → `/images/hero-1.jpg`).
+Real photos live in `public/images/photos/` and are listed in `photoLibrary` in
+`src/lib/site.ts`. To add one, drop a JPG (portrait, at least 1600px tall) in that
+folder and add its name to `photoLibrary`; it then appears in the lookbook too.
 
-| Slot | Files | Count |
+| Slot | Where it's set in `site.ts` | Count |
 |---|---|---|
-| Hero slideshow (2 per slide on desktop, 1 per slide on mobile) | `hero-1.jpg` … `hero-8.jpg` ✅ added | 8 |
-| Products (1+ each; add more angles to `images: [...]`) | `product-<slug>` | 8 |
-| "Made to fit" full-screen steps | `fit-1` … `fit-3` | 3 |
-| Designer portrait | `jojo-portrait` | 1 |
-| Studio / Visit Us | `studio` | 1 |
-| Collaborations | `collab-1`, `collab-2` | 2 |
-
-The lookbook has its own 30 slots: `public/images/lookbook-01.svg` … `lookbook-30.svg` (replace with photos and update the paths in `lookbook` in `site.ts`).
+| Hero slideshow (pairs: stacked on mobile, side by side on desktop) | `images.heroSlides` ✅ photos | 4 pairs |
+| "Made to fit" full-screen steps (home page) | `images.fit` ✅ photos | 3 |
+| Lookbook (30 slots, cycles `photoLibrary` until there are 30 photos) | `lookbook` ✅ photos | 30 |
+| Products (1+ each; add more angles to `images: [...]`) | `product-<slug>.svg` placeholders | 8 |
+| Designer portrait | `jojo-portrait.svg` placeholder | 1 |
+| Studio / Visit Us | `studio.svg` placeholder | 1 |
+| Collaborations | `collab-1.svg`, `collab-2.svg` placeholders | 2 |
 
 ## Develop
 ```bash

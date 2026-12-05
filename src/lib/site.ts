@@ -57,18 +57,32 @@ export function formatPrice(amount: number) {
 }
 
 // ── Images ───────────────────────────────────────────────────
+const photo = (name: string) => `/images/photos/${name}.jpg`;
+
+// Every photo in /public/images/photos, used to fill the lookbook.
+export const photoLibrary = [
+  "red-tweed-smile",
+  "navy-suit-seated",
+  "pinstripe-pinafore",
+  "red-tweed-full",
+  "pink-skirt-suit",
+  "grey-tweed-dress",
+  "red-skirt-suit",
+  "grey-tweed-detail",
+].map(photo);
 // Drop photos into /public/images and update the paths here.
 // Portrait (3:4), at least 1600px tall, works best.
 export const images = {
   // Hero slideshow: two photos side by side per slide on desktop;
   // on phones every photo gets its own full-screen slide.
   heroSlides: [
-    ["/images/hero-1.svg", "/images/hero-2.svg"],
-    ["/images/hero-3.svg", "/images/hero-4.svg"],
-    ["/images/hero-5.svg", "/images/hero-6.svg"],
-    ["/images/hero-7.svg", "/images/hero-8.svg"],
+    [photo("red-tweed-smile"), photo("navy-suit-seated")],
+    [photo("pinstripe-pinafore"), photo("grey-tweed-dress")],
+    [photo("pink-skirt-suit"), photo("red-skirt-suit")],
+    [photo("red-tweed-full"), photo("grey-tweed-detail")],
   ] as [string, string][],
-  fit: ["/images/fit-1.svg", "/images/fit-2.svg", "/images/fit-3.svg"],
+  // "Made to fit" steps: measure yourself / made to measure / visit for a fitting
+  fit: [photo("red-tweed-full"), photo("pinstripe-pinafore"), photo("navy-suit-seated")],
   jojo: "/images/jojo-portrait.svg",
   studio: "/images/studio.svg",
   collabPartner: "/images/collab-1.svg",
@@ -207,9 +221,10 @@ export const products: Product[] = [
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-// Lookbook: 30 photos that repeat endlessly in every direction.
-// Replace public/images/lookbook-01.svg … lookbook-30.svg (or edit the paths).
+// Lookbook: 30 slots that repeat endlessly in every direction. Until there are
+// 30 different photos, the photo library is cycled to fill them; add new photo
+// names to photoLibrary (or list 30 paths here) as more come in.
 export const lookbook: { src: string; caption: string }[] = Array.from({ length: 30 }, (_, i) => ({
-  src: `/images/lookbook-${String(i + 1).padStart(2, "0")}.svg`,
-  caption: `Look ${i + 1}`,
+  src: photoLibrary[i % photoLibrary.length],
+  caption: `Jojo's Fashion look ${(i % photoLibrary.length) + 1}`,
 }));
